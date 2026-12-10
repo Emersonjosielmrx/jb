@@ -276,3 +276,6 @@ h1 {
   font-weight: bold;
   text-decoration: none;
 }
+
+/* Garantir que spans dentro de botoes nao interceptam o clique/X no PS4 */
+.btn *, .menu-btn * { pointer-events: none; }

@@ -21,12 +21,12 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
   <div id="jb-hint" class="hint-box"></div>
 
   <div class="buttons">
-    <button id="btn-gold" tabindex="0" autofocus class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')">
+    <button id="btn-gold" tabindex="0" autofocus class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();iniciar('pacote-completo.bin','Modo Completo');}">
       <span class="btn-badge">RECOMENDADO</span>
       <span class="btn-title">Modo Completo</span>
       <span class="btn-desc">Desbloqueio total: instala jogos (PKG), menu Debug, FTP, cheats.</span>
     </button>
-    <button id="btn-nex" tabindex="0" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')">
+    <button id="btn-nex" tabindex="0" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();iniciar('pacote-leve.bin','Modo Leve');}">
       <span class="btn-badge">ALTERNATIVA</span>
       <span class="btn-title">Modo Leve</span>
       <span class="btn-desc">Versao mais enxuta, se o Modo Completo travar.</span>
