@@ -2427,10 +2427,32 @@ function __getPatchU8(name) {
     kpatch: "1150.bin"
   });
   function offsetsFor(uaString) {
-    const m = (uaString || "").match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);
-    if (!m) return { key: null, off: null };
-    const key = m[1] + "." + parseInt(m[2], 16).toString(16).padStart(2, "0");
-    return { key, off: PS4[key] || null };
+    // Permite forcar a key via window.FORCE_FW (patch Inovare).
+    if (typeof window !== "undefined" && window.FORCE_FW && PS4[window.FORCE_FW]) {
+      return { key: window.FORCE_FW, off: PS4[window.FORCE_FW] };
+    }
+    const s = String(uaString || "");
+    // Tenta 1: formato com ponto (ex: "PlayStation 4/12.02")
+    let m = s.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);
+    if (m) {
+      // Original: parseInt base 16 (bug conhecido). Tentamos ambos.
+      const kDec = m[1] + "." + m[2].padStart(2, "0");
+      const kHex = m[1] + "." + parseInt(m[2], 16).toString(16).padStart(2, "0");
+      if (PS4[kDec]) return { key: kDec, off: PS4[kDec] };
+      if (PS4[kHex]) return { key: kHex, off: PS4[kHex] };
+      return { key: kDec, off: null };
+    }
+    // Tenta 2: formato sem ponto (ex: "PlayStation 4/1202")
+    m = s.match(/PlayStation\s+4[\/ ](\d{3,4})/);
+    if (m) {
+      const n = m[1];
+      const maj = n.length === 4 ? n.slice(0, 2) : n.slice(0, 1);
+      const min = n.slice(-2);
+      const k = maj + "." + min;
+      if (PS4[k]) return { key: k, off: PS4[k] };
+      return { key: k, off: null };
+    }
+    return { key: null, off: null };
   }
 
   // slopkit/chain_lapse.js
