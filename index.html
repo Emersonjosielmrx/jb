@@ -45,8 +45,8 @@ if (!isPS4) {
 } else if (fwVersion !== "12.02" && fwVersion !== "12.00") {
   window.log("PS4 detectado: " + fwVersion + ". So funciona em 12.02 ou 12.00.", "#f87171");
 } else {
-  window.log("PS4 " + fwVersion + " detectado. Iniciando Modo Completo...", "#facc15");
-  window.FORCE_FW = fwVersion; // garante que o exploit saiba o firmware
+  window.FORCE_FW = fwVersion;
+  window.log("PS4 " + fwVersion + " detectado. FORCE_FW=" + window.FORCE_FW + ". Carregando exploit...", "#facc15");
   var s = document.createElement("script");
   s.src = "1150_1202.js";
   s.onerror = function () {
