@@ -2541,7 +2541,36 @@ const html = c
     }
 
     post(tag, detail);
+    if (window.jb_pushLog) window.jb_pushLog(tag, detail);
 }
+
+  // --- jb log bridge (melhoria v2) ---
+  window.JB_LOG = window.JB_LOG || [];
+  window.jb_pushLog = function (tag, detail) {
+    try {
+      var ts = new Date().toISOString();
+      var line = "[" + ts + "] " + tag + (detail ? "  " + detail : "");
+      window.JB_LOG.push(line);
+      var pre = document.getElementById("jb-log");
+      if (pre) {
+        pre.textContent += line + "\n";
+        pre.scrollTop = pre.scrollHeight;
+      }
+      // Dica em PT-BR para tags conhecidas
+      var dict = window.JB_DICT || {};
+      var key = tag.toUpperCase();
+      var hint = null;
+      for (var k in dict) {
+        if (key.indexOf(k) !== -1) { hint = dict[k]; break; }
+      }
+      if (hint) {
+        var h = document.getElementById("jb-hint");
+        if (h) { h.textContent = hint; h.style.display = "block"; }
+      }
+    } catch (e) {}
+  };
+  // --- fim jb log bridge ---
+
   function state(t, c) {
     stateEl.textContent = t;
     stateEl.className = c || "";
