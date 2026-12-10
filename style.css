@@ -184,3 +184,16 @@ h1 {
   border-radius: 4px;
   font-size: 14px;
 }
+
+/* Foco visivel no PS4 (D-pad navega, X ativa) */
+.btn:focus, .btn:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 3px;
+  border-color: #ffffff;
+  transform: scale(1.04);
+  box-shadow: 0 0 24px rgba(255,255,255,0.4);
+}
+.btn-small:focus, .btn-small:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}

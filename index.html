@@ -19,12 +19,12 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
   <div id="jb-hint" class="hint-box"></div>
 
   <div class="buttons">
-    <button id="btn-gold" class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')">
+    <button id="btn-gold" tabindex="0" autofocus class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')">
       <span class="btn-badge">RECOMENDADO</span>
       <span class="btn-title">Modo Completo</span>
       <span class="btn-desc">Desbloqueio completo com instalacao de jogos (PKG), menu Debug, FTP, modo repouso e cheats.</span>
     </button>
-    <button id="btn-nex" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')">
+    <button id="btn-nex" tabindex="0" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')">
       <span class="btn-badge">ALTERNATIVA LEVE</span>
       <span class="btn-title">Modo Leve</span>
       <span class="btn-desc">Alternativa mais enxuta, uso caso o Modo Completo trave no seu PS4.</span>
@@ -183,6 +183,53 @@ function baixarLog() {
     window.log("Navegador do PS4 nao baixa arquivos. O log esta visivel abaixo (fotografe e envie).", "#fbbf24");
   }
 }
+
+// --- atalhos do controle PS4 ---
+// No navegador do PS4: X = Enter, Quadrado = volta, tecla D-pad = setas
+document.addEventListener("DOMContentLoaded", function () {
+  var btnGold = document.getElementById("btn-gold");
+  var btnNex = document.getElementById("btn-nex");
+  // Foco automatico no 1o botao se estiver habilitado
+  if (btnGold && !btnGold.disabled) {
+    try { btnGold.focus(); } catch (e) {}
+  } else if (btnNex && !btnNex.disabled) {
+    try { btnNex.focus(); } catch (e) {}
+  }
+  // Enter/Espaco em qualquer botao
+  document.addEventListener("keydown", function (e) {
+    var k = e.key || "";
+    var kc = e.keyCode || 0;
+    // Enter (13) ou Espaco (32) dispara click no foco atual
+    if (kc === 13 || kc === 32 || k === "Enter" || k === " ") {
+      var f = document.activeElement;
+      if (f && (f.id === "btn-gold" || f.id === "btn-nex") && !f.disabled) {
+        e.preventDefault();
+        f.click();
+      }
+    }
+  }, false);
+});
+// --- fim atalhos ---
+
+
+// --- dica se ninguem clicou ---
+setTimeout(function () {
+  if (window.JB_LOG && window.JB_LOG.indexOf) {
+    var started = false;
+    for (var i = 0; i < window.JB_LOG.length; i++) {
+      if (window.JB_LOG[i].indexOf("INOVARE-START") !== -1) { started = true; break; }
+    }
+    if (!started) {
+      var h = document.getElementById("jb-hint");
+      if (h && !h.textContent) {
+        h.textContent = "Dica no PS4: use o D-pad para navegar ate o botao (ele fica com borda branca) e aperte X para ativar.";
+        h.style.display = "block";
+      }
+    }
+  }
+}, 8000);
+// --- fim dica ---
+
 </script>
 </body>
 </html>
