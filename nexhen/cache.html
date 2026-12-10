@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" manifest="Cache.manifest">
+<head>
+  <meta charset="utf-8">
+  <title>Instalando Cache Offline — nexHEN (12.02)</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1 style="color:#7aa2f7;">nexHEN — PS4 12.02</h1>
+  <div id="progress">Salvando arquivos para uso offline... Aguarde.</div>
+  <a class="btn-back" href="../index.html">Voltar ao menu</a>
+  <script>
+    history.replaceState(null, null, 'index.html');
+    var el = document.getElementById('progress');
+    function onProg(e) {
+      if (e.total) {
+        var pct = Math.round((e.loaded / e.total) * 100);
+        el.innerHTML = 'Instalando cache offline: ' + pct + '%';
+      }
+    }
+    function onDone() {
+      el.innerHTML = 'Cache offline salvo! Feche e abra o navegador novamente (pode desligar a internet).';
+    }
+    window.applicationCache.addEventListener('progress', onProg, false);
+    window.applicationCache.oncached = onDone;
+    window.applicationCache.onupdateready = onDone;
+    window.applicationCache.onnoupdate = function() { window.location.replace('index.html'); };
+  </script>
+</body>
+</html>

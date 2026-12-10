@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>GoldHEN — PS4 12.02</title>
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    if (window.applicationCache && window.applicationCache.status === 0) {
+      window.location.replace('cache.html');
+    }
+  </script>
+</head>
+<body>
+  <h1 style="color:#f0c040;">GoldHEN — PS4 12.02</h1>
+  <div id="progress">Ativando desbloqueio... Aguarde.</div>
+  <div id="state"></div>
+  <div id="out"></div>
+  <a class="btn-back" href="../index.html">Voltar ao menu</a>
+
+  <script>
+    var progressEl = document.getElementById('progress');
+    window.log = function(msg, color) {
+      progressEl.innerHTML = '<span style="color:' + (color || '#cccccc') + '">' + msg + '</span>';
+    };
+    window.logger = window.log;
+
+    var match = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
+    var fwNum = match ? parseFloat(match[1]) : 0;
+
+    if (!match) {
+      progressEl.innerHTML = 'Abra esta página no navegador do PS4 (firmware 12.02).';
+    } else if (fwNum < 11.50 || fwNum > 12.02) {
+      progressEl.innerHTML = 'Este host é exclusivo para PS4 11.50–12.02 (detectado: ' + match[1] + ').';
+    } else {
+      var s = document.createElement('script');
+      s.src = '1150_1202.js';
+      s.onerror = function() {
+        progressEl.innerHTML = 'Erro ao carregar 1150_1202.js. Limpe os dados do navegador e salve o cache novamente.';
+      };
+      document.head.appendChild(s);
+    }
+  </script>
+</body>
+</html>

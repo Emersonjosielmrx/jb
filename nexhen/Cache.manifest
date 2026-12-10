@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# 2026-12-10-v1-nexhen
+
+CACHE:
+../style.css
+index.html
+1150_1202.js
+worker.js
+rpc_worker.js
+payload.bin
+
+NETWORK:
+*
