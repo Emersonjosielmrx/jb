@@ -2471,7 +2471,7 @@ function __getPatchU8(name) {
   function hostFail() {
     var m = document.getElementById("progress");
     if (m) {
-      m.innerHTML = "Failed to Load! Restart Your Console ...";
+      m.innerHTML = "Falhou ao carregar. Reinicie o PS4 e tente novamente.";
       m.style.color = "red";
     }
   }
@@ -3056,7 +3056,7 @@ const html = c
       if (!off) {
         var m = document.getElementById("progress");
         if (m) {
-          m.innerHTML = 'No offsets for this firmware: <span style="color: red;">' + (key || "Unknown") + "</span>";
+          m.innerHTML = 'Firmware sem suporte: <span style="color: red;">' + (key || "desconhecido") + "</span>";
         }
         mark("NO-OFFSETS", key || "unknown");
         return;
