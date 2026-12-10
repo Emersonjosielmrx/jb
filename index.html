@@ -1,32 +1,100 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <title>PS4 12.02 — Desbloqueio Offline</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<title>PS4 12.02 - GoldHEN &amp; nexHEN</title>
+<link rel="stylesheet" href="style.css">
+<script>
+if (window.applicationCache && window.applicationCache.status === 0 && /PlayStation 4/i.test(navigator.userAgent)) {
+  window.location.replace("cache.html");
+}
+</script>
 </head>
 <body>
-  <h1>PS4 12.02 — Desbloqueio Offline</h1>
-  <p class="sub">Escolha qual carregador deseja ativar. Na 1ª vez, abra com internet para salvar no cache offline.</p>
+<div class="wrap">
+  <h1>PS4 12.02 &mdash; Desbloqueio Offline</h1>
+  <p class="sub">Escolha abaixo qual desbloqueio deseja ativar (execucao imediata, sem espera)</p>
 
-  <div class="grid">
-    <div class="card">
-      <h2 style="color:#f0c040;">GoldHEN (Recomendado)</h2>
-      <p>Mais estável e testado. Mantém tudo igual ao que você já usa: instalação de .pkg, Itemzflow, FTP e bloqueio de atualizações.</p>
-      <a class="btn btn-gold" href="goldhen/index.html">Ativar GoldHEN</a>
-    </div>
+  <div id="progress" class="status-box">Pronto. Clique em GoldHEN ou nexHEN para iniciar.</div>
 
-    <div class="card">
-      <h2 style="color:#7aa2f7;">nexHEN (Novo / Código Aberto)</h2>
-      <p>Alternativa aberta ao GoldHEN. Compatível com plugins e .pkg, traz controle de ventoinha e extras. Se der erro, basta reiniciar o PS4 e usar o GoldHEN.</p>
-      <a class="btn btn-nex" href="nexhen/index.html">Ativar nexHEN</a>
-    </div>
+  <div class="buttons">
+    <button id="btn-gold" class="btn btn-gold" onclick="iniciar('goldhen.bin', 'GoldHEN v2.4b18.14')">
+      <span class="btn-badge">RECOMENDADO</span>
+      <span class="btn-title">Ativar GoldHEN</span>
+      <span class="btn-desc">Desbloqueio completo: instala jogos (PKG), menu Debug, FTP, modo repouso e cheats.</span>
+    </button>
+
+    <button id="btn-nex" class="btn btn-nex" onclick="iniciar('nexhen.bin', 'nexHEN v1.0.0')">
+      <span class="btn-badge">ALTERNATIVA LEVE</span>
+      <span class="btn-title">Ativar nexHEN</span>
+      <span class="btn-desc">Opcao alternativa mais leve para rodar jogos e homebrews caso o GoldHEN trave.</span>
+    </button>
   </div>
 
-  <div class="aviso">
-    <strong>Como bloquear atualizações sem risco:</strong><br>
-    1. Nas configurações de rede do PS4, use um DNS que bloqueie os servidores da Sony (ex.: Al-Azif) ou mantenha a internet desligada após salvar o cache offline.<br>
-    2. Com o GoldHEN ativo, marque <strong>Disable Updates / Block Updates</strong> no menu do GoldHEN.
+  <div class="guide">
+    <h2>Guia rapido (PS4 12.02):</h2>
+    <ul>
+      <li><strong>Qual escolher?</strong> Use o <strong>GoldHEN</strong> no dia a dia. So use o <strong>nexHEN</strong> se quiser testar a alternativa.</li>
+      <li><strong>Como saber se funcionou?</strong> Vai aparecer a notificacao no canto superior esquerdo da tela e a mensagem verde acima. Depois disso, pode fechar o navegador.</li>
+      <li><strong>Se der erro de memoria:</strong> aperte OK e tente de novo (e normal precisar de 1 ou 2 tentativas).</li>
+      <li><strong>Modo offline:</strong> depois da primeira vez (cache 100%), voce pode desligar a internet do PS4 e continuar usando esta pagina.</li>
+    </ul>
   </div>
+</div>
+
+<script>
+var outputConsole = document.getElementById("progress");
+var rodando = false;
+
+window.log = function (msg, color) {
+  if (color === undefined) color = "#e2e8f0";
+  outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span>';
+};
+window.logger = window.log;
+
+window.addEventListener("error", function (event) {
+  var reason = event.error;
+  var msg = "Erro inesperado: " + (reason ? reason : "sem detalhes");
+  window.log(msg, "#f87171");
+  return true;
+});
+
+var ua = navigator.userAgent;
+var match = ua.match(/PlayStation 4[ \/]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "";
+
+if (!isPS4) {
+  window.log("Pagina pronta para PS4 12.02 (voce esta vendo pelo PC/celular).", "#fbbf24");
+} else if (fwVersion !== "12.02") {
+  window.log("Atencao: esta pagina e exclusiva para PS4 12.02 (detectado: " + fwVersion + ").", "#f87171");
+  document.getElementById("btn-gold").disabled = true;
+  document.getElementById("btn-nex").disabled = true;
+}
+
+function iniciar(arquivo, nome) {
+  if (rodando) return;
+  if (!isPS4) {
+    window.log("Abra esta pagina no navegador do PS4 12.02 para executar o " + nome + ".", "#fbbf24");
+    return;
+  }
+  rodando = true;
+  document.getElementById("btn-gold").disabled = true;
+  document.getElementById("btn-nex").disabled = true;
+  window.PAYLOAD_FILE = arquivo;
+  window.PAYLOAD_NAME = nome;
+  window.log("Iniciando " + nome + " no PS4 12.02... Aguarde.", "#facc15");
+
+  var s = document.createElement("script");
+  s.src = "1150_1202.js";
+  s.onerror = function () {
+    rodando = false;
+    document.getElementById("btn-gold").disabled = false;
+    document.getElementById("btn-nex").disabled = false;
+    window.log("Arquivo do exploit nao encontrado. Limpe o cache do navegador do PS4 e abra online uma vez.", "#f87171");
+  };
+  document.head.appendChild(s);
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<title>PS4 12.02 - Instalando Cache Offline</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>PS4 12.02 &mdash; Modo Offline</h1>
+  <p class="sub">Salvando GoldHEN e nexHEN na memoria do navegador do PS4</p>
+  <div id="progress" class="status-box">Preparando cache offline... Aguarde.</div>
+  <div class="bar-bg"><div id="bar" class="bar-fill"></div></div>
+  <div class="guide">
+    <h2>O que fazer agora:</h2>
+    <ul>
+      <li>Aguarde a barra chegar em <strong>100%</strong>.</li>
+      <li>Quando aparecer <strong>Cache instalado com sucesso</strong>, feche o navegador.</li>
+      <li>Voce ja pode desligar a internet do PS4 (Configuracoes &rarr; Rede &rarr; desmarcar Conectar a Internet) e abrir esta pagina novamente para desbloquear offline.</li>
+    </ul>
+  </div>
+</div>
+<script>
+history.replaceState(null, null, "index.html");
+var prog = document.getElementById("progress");
+var bar = document.getElementById("bar");
+
+function setStatus(msg, color) {
+  prog.innerHTML = msg;
+  if (color) prog.style.color = color;
+}
+
+function onProgress(e) {
+  if (e.lengthComputable && e.total > 0) {
+    var pct = Math.round((e.loaded / e.total) * 100);
+    bar.style.width = pct + "%";
+    setStatus("Instalando cache offline: " + pct + "%", "#ffffff");
+  }
+}
+
+function onDone() {
+  bar.style.width = "100%";
+  setStatus("Cache instalado com sucesso! Feche o navegador e abra esta pagina novamente.", "#4ade80");
+}
+
+if (window.applicationCache) {
+  window.applicationCache.addEventListener("progress", onProgress, false);
+  window.applicationCache.addEventListener("cached", onDone, false);
+  window.applicationCache.addEventListener("updateready", onDone, false);
+  window.applicationCache.addEventListener("noupdate", function () {
+    bar.style.width = "100%";
+    setStatus("Cache ja esta atualizado! Redirecionando...", "#4ade80");
+    setTimeout(function () { window.location.replace("index.html"); }, 1000);
+  }, false);
+  window.applicationCache.addEventListener("error", function () {
+    setStatus("Erro ao gravar cache. Limpe os dados do navegador do PS4 e tente novamente.", "#f87171");
+  }, false);
+} else {
+  setStatus("Este navegador nao usa AppCache (normal no PC). No PS4 12.02 o cache instala automaticamente.", "#fbbf24");
+}
+</script>
+</body>
+</html>
