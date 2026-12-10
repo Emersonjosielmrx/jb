@@ -21,15 +21,15 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
   <div id="jb-hint" class="hint-box"></div>
 
   <div class="buttons">
-    <button id="btn-gold" tabindex="0" autofocus class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();iniciar('pacote-completo.bin','Modo Completo');}">
-      <span class="btn-badge">RECOMENDADO</span>
-      <span class="btn-title">Modo Completo</span>
-      <span class="btn-desc">Desbloqueio total: instala jogos (PKG), menu Debug, FTP, cheats.</span>
+    <button tabindex="0" class="menu-btn btn-gold-bg" onclick="disparar('pacote-completo.bin', 'Modo Completo')">
+      <span class="menu-ico">&#128274;</span>
+      <span class="menu-lbl">Modo Completo</span>
+      <span class="menu-hint">Instala jogos (PKG), FTP, Debug, cheats &mdash; RECOMENDADO</span>
     </button>
-    <button id="btn-nex" tabindex="0" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();iniciar('pacote-leve.bin','Modo Leve');}">
-      <span class="btn-badge">ALTERNATIVA</span>
-      <span class="btn-title">Modo Leve</span>
-      <span class="btn-desc">Versao mais enxuta, se o Modo Completo travar.</span>
+    <button tabindex="0" class="menu-btn btn-nex-bg" onclick="disparar('pacote-leve.bin', 'Modo Leve')">
+      <span class="menu-ico">&#128274;</span>
+      <span class="menu-lbl">Modo Leve</span>
+      <span class="menu-hint">Alternativa mais enxuta, se o Completo travar</span>
     </button>
   </div>
 
@@ -197,8 +197,17 @@ if (!isPS4) {
   window.log("Pagina pronta para PS4 12.02 (voce esta vendo pelo PC/celular).", "#fbbf24");
 } else if (fwVersion !== "12.02" && fwVersion !== "12.00") {
   window.log("Atencao: so funciona em PS4 12.02 ou 12.00 (detectado: " + fwVersion + "). Va em Atualizar.", "#f87171");
-  document.getElementById("btn-gold").disabled = true;
-  document.getElementById("btn-nex").disabled = true;
+  // btn removido
+  // btn removido
+}
+
+function disparar(arquivo, nome) {
+  // pulso visivel: confirma que o X chegou no botao certo
+  var p = document.getElementById("progress");
+  if (p) {
+    p.innerHTML = '<span style="color:#4ade80;font-size:28px;">[OK] ' + nome + ' recebido! Iniciando...</span>';
+  }
+  setTimeout(function () { iniciar(arquivo, nome); }, 400);
 }
 
 function iniciar(arquivo, nome) {
@@ -208,8 +217,8 @@ function iniciar(arquivo, nome) {
     return;
   }
   rodando = true;
-  document.getElementById("btn-gold").disabled = true;
-  document.getElementById("btn-nex").disabled = true;
+  // btn removido
+  // btn removido
   window.PAYLOAD_FILE = arquivo;
   window.PAYLOAD_NAME = nome;
   window.log("Iniciando " + nome + " no PS4 " + fwVersion + "... Aguarde.", "#facc15");
@@ -218,8 +227,8 @@ function iniciar(arquivo, nome) {
   s.src = "1150_1202.js";
   s.onerror = function () {
     rodando = false;
-    document.getElementById("btn-gold").disabled = false;
-    document.getElementById("btn-nex").disabled = false;
+    // btn removido
+    // btn removido
     window.log("Arquivo interno nao encontrado. Limpe o cache e abra online uma vez.", "#f87171");
     if (window.jb_pushLog) window.jb_pushLog("SCRIPT-NOT-FOUND", "modulo principal");
   };
@@ -291,10 +300,9 @@ function montarUpdateView() {
 
 // --- atalhos do controle PS4 ---
 document.addEventListener("DOMContentLoaded", function () {
-  var btnGold = document.getElementById("btn-gold");
-  var btnNex = document.getElementById("btn-nex");
-  if (btnGold && !btnGold.disabled) { try { btnGold.focus(); } catch (e) {} }
-  else if (btnNex && !btnNex.disabled) { try { btnNex.focus(); } catch (e) {} }
+  // foco inicial agora e no 1o menu-btn
+  var pri = document.querySelector("#tela-main .menu-btn");
+  if (pri) { try { pri.focus(); } catch (e) {} }
   document.addEventListener("keydown", function (e) {
     var kc = e.keyCode || 0;
     var k = e.key || "";
