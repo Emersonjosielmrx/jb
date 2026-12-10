@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Inovare Desbloqueio &mdash; PS4 12.02</title>
+<title>Inovare Desbloqueio - PS4 12.02</title>
 <link rel="stylesheet" href="style.css">
 <script>
-if (window.applicationCache && window.applicationCache.status === 0 && /PlayStation 4/i.test(navigator.userAgent)) {
+if (window.applicationCache && window.applicationCache.status === 0) {
   window.location.replace("cache.html");
 }
 </script>
@@ -13,46 +13,52 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
 <body>
 <div class="wrap">
   <h1>Inovare Desbloqueio</h1>
-  <p class="sub">PS4 12.02 &mdash; iniciando automaticamente...</p>
-  <div id="progress" class="status-box">Carregando...</div>
+  <h1 id="progress" class="status-box">Iniciando...</h1>
 </div>
-
 <script>
 var outputConsole = document.getElementById("progress");
-
 window.log = function (msg, color) {
-  if (color === undefined) color = "#e2e8f0";
-  outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span>';
+  if (color === undefined) color = "#cccccc";
+  outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span><br>';
 };
 window.logger = window.log;
-
-window.addEventListener("error", function (event) {
+window.addEventListener('error', function (event) {
   var reason = event.error;
-  window.log("Erro: " + (reason ? reason : "sem detalhes"), "#f87171");
+  var msg = 'Erro: ';
+  if (reason) {
+    msg += reason + ' ';
+    if (reason.sourceURL) msg += reason.sourceURL;
+    if (reason.line) msg += ':' + reason.line;
+  } else {
+    msg += 'sem detalhes';
+  }
+  alert(msg);
   return true;
 });
-
-var ua = navigator.userAgent;
-var match = ua.match(/PlayStation 4[ \/]([\d.]+)/i);
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "";
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
 
-window.PAYLOAD_FILE = "pacote-completo.bin";
-window.PAYLOAD_NAME = "Modo Completo";
+function onScriptError() {
+  progress.innerHTML = "Arquivo nao encontrado. Limpe dados do navegador e abra online.";
+}
 
 if (!isPS4) {
-  window.log("Esta pagina roda no navegador do PS4 12.02 (voce esta no PC/celular).", "#fbbf24");
-} else if (fwVersion !== "12.02" && fwVersion !== "12.00") {
-  window.log("PS4 detectado: " + fwVersion + ". So funciona em 12.02 ou 12.00.", "#f87171");
+  document.addEventListener("DOMContentLoaded", function () {
+    progress.innerHTML = "Esta pagina roda no PS4 12.02 (voce esta no PC/celular).";
+  });
+} else if (fwNum >= 11.50 && fwNum <= 12.02) {
+  progress.innerHTML = "Carregando desbloqueio...";
+  var script = document.createElement('script');
+  script.src = "1150_1202.js";
+  script.onerror = onScriptError;
+  document.head.appendChild(script);
 } else {
-  window.FORCE_FW = fwVersion;
-  window.log("PS4 " + fwVersion + " detectado. FORCE_FW=" + window.FORCE_FW + ". Carregando exploit...", "#facc15");
-  var s = document.createElement("script");
-  s.src = "1150_1202.js";
-  s.onerror = function () {
-    window.log("Arquivo interno nao encontrado. Limpe Armazenamento web e abra online.", "#f87171");
-  };
-  document.head.appendChild(s);
+  document.addEventListener("DOMContentLoaded", function () {
+    progress.innerHTML = "Firmware " + fwVersion + " nao suportado. So funciona entre 11.50 e 12.02.";
+  });
 }
 </script>
 </body>

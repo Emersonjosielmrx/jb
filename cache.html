@@ -2,59 +2,31 @@
 <html lang="pt-BR" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
-<title>Inovare Desbloqueio &mdash; Instalando Offline</title>
+<title>Inovare - Instalando</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-  <h1>Inovare Desbloqueio</h1>
-  <p class="sub">Salvando tudo na memoria do navegador do PS4 para funcionar offline</p>
-  <div id="progress" class="status-box">Preparando instalacao offline... Aguarde.</div>
-  <div class="bar-bg"><div id="bar" class="bar-fill"></div></div>
-  <div class="guide">
-    <h2>O que fazer agora:</h2>
-    <ul>
-      <li>Aguarde a barra chegar em <strong>100%</strong>.</li>
-      <li>Quando aparecer <strong>Instalacao concluida</strong>, feche o navegador.</li>
-      <li>Depois disso pode desligar a internet do PS4 (Configuracoes &rarr; Rede &rarr; desmarcar Conectar a Internet) e abrir esta pagina offline.</li>
-    </ul>
-  </div>
+<h1>Inovare Desbloqueio</h1>
+<h1 id="progress" class="status-box">Instalando... Aguarde</h1>
 </div>
 <script>
-history.replaceState(null, null, "index.html");
-var prog = document.getElementById("progress");
-var bar = document.getElementById("bar");
-
-function setStatus(msg, color) {
-  prog.innerHTML = msg;
-  if (color) prog.style.color = color;
+history.replaceState(null, null, 'index.html');
+var histlength = history.length;
+history.go(-histlength);
+function DLProgress(e) {
+  var Percent = Math.round(e.loaded / e.total * 100);
+  setTimeout(function () {
+    window.progress.innerHTML = "Instalando cache offline: " + Percent + "%";
+  }, 500);
 }
-function onProgress(e) {
-  if (e.lengthComputable && e.total > 0) {
-    var pct = Math.round((e.loaded / e.total) * 100);
-    bar.style.width = pct + "%";
-    setStatus("Instalando offline: " + pct + "%", "#ffffff");
-  }
+function DisplayCacheProgress() {
+  setTimeout(function () { window.progress.innerHTML = "Instalado! Feche e abra a pagina de novo."; }, 1500);
+  setTimeout(function () { window.progress.innerHTML = "Pode abrir offline agora."; }, 3500);
 }
-function onDone() {
-  bar.style.width = "100%";
-  setStatus("Instalacao concluida! Feche o navegador e abra a pagina novamente.", "#4ade80");
-}
-if (window.applicationCache) {
-  window.applicationCache.addEventListener("progress", onProgress, false);
-  window.applicationCache.addEventListener("cached", onDone, false);
-  window.applicationCache.addEventListener("updateready", onDone, false);
-  window.applicationCache.addEventListener("noupdate", function () {
-    bar.style.width = "100%";
-    setStatus("Ja esta instalado! Redirecionando...", "#4ade80");
-    setTimeout(function () { window.location.replace("index.html"); }, 1000);
-  }, false);
-  window.applicationCache.addEventListener("error", function () {
-    setStatus("Erro ao gravar. Limpe os dados do navegador do PS4 e tente novamente.", "#f87171");
-  }, false);
-} else {
-  setStatus("Este navegador nao usa cache offline (normal no PC). No PS4 12.02 instala automaticamente.", "#fbbf24");
-}
+window.applicationCache.addEventListener("progress", DLProgress, false);
+window.applicationCache.oncached = function (e) { DisplayCacheProgress(); };
+window.applicationCache.onupdateready = function (e) { DisplayCacheProgress(); };
 </script>
 </body>
 </html>

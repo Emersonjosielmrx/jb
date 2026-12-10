@@ -2427,32 +2427,10 @@ function __getPatchU8(name) {
     kpatch: "1150.bin"
   });
   function offsetsFor(uaString) {
-    // Permite forcar a key via window.FORCE_FW (patch Inovare).
-    if (typeof window !== "undefined" && window.FORCE_FW && PS4[window.FORCE_FW]) {
-      return { key: window.FORCE_FW, off: PS4[window.FORCE_FW] };
-    }
-    const s = String(uaString || "");
-    // Tenta 1: formato com ponto (ex: "PlayStation 4/12.02")
-    let m = s.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);
-    if (m) {
-      // Original: parseInt base 16 (bug conhecido). Tentamos ambos.
-      const kDec = m[1] + "." + m[2].padStart(2, "0");
-      const kHex = m[1] + "." + parseInt(m[2], 16).toString(16).padStart(2, "0");
-      if (PS4[kDec]) return { key: kDec, off: PS4[kDec] };
-      if (PS4[kHex]) return { key: kHex, off: PS4[kHex] };
-      return { key: kDec, off: null };
-    }
-    // Tenta 2: formato sem ponto (ex: "PlayStation 4/1202")
-    m = s.match(/PlayStation\s+4[\/ ](\d{3,4})/);
-    if (m) {
-      const n = m[1];
-      const maj = n.length === 4 ? n.slice(0, 2) : n.slice(0, 1);
-      const min = n.slice(-2);
-      const k = maj + "." + min;
-      if (PS4[k]) return { key: k, off: PS4[k] };
-      return { key: k, off: null };
-    }
-    return { key: null, off: null };
+    const m = (uaString || "").match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);
+    if (!m) return { key: null, off: null };
+    const key = m[1] + "." + parseInt(m[2], 16).toString(16).padStart(2, "0");
+    return { key, off: PS4[key] || null };
   }
 
   // slopkit/chain_lapse.js
@@ -2486,14 +2464,14 @@ function __getPatchU8(name) {
   function hostOk() {
     var m = document.getElementById("progress");
     if (m) {
-      m.innerHTML = (window.PAYLOAD_NAME || "Modo Completo") + " carregado com sucesso! Pode fechar o navegador.";
-      m.style.color = "#4ade80";
+      m.innerHTML = "nexHEN v1.0.0 Loaded :)";
+      m.style.color = "green";
     }
   }
   function hostFail() {
     var m = document.getElementById("progress");
     if (m) {
-      m.innerHTML = "Falhou ao carregar. Reinicie o PS4 e tente novamente.";
+      m.innerHTML = "Failed to Load! Restart Your Console ...";
       m.style.color = "red";
     }
   }
@@ -2563,36 +2541,7 @@ const html = c
     }
 
     post(tag, detail);
-    if (window.jb_pushLog) window.jb_pushLog(tag, detail);
 }
-
-  // --- jb log bridge (melhoria v2) ---
-  window.JB_LOG = window.JB_LOG || [];
-  window.jb_pushLog = function (tag, detail) {
-    try {
-      var ts = new Date().toISOString();
-      var line = "[" + ts + "] " + tag + (detail ? "  " + detail : "");
-      window.JB_LOG.push(line);
-      var pre = document.getElementById("jb-log");
-      if (pre) {
-        pre.textContent += line + "\n";
-        pre.scrollTop = pre.scrollHeight;
-      }
-      // Dica em PT-BR para tags conhecidas
-      var dict = window.JB_DICT || {};
-      var key = tag.toUpperCase();
-      var hint = null;
-      for (var k in dict) {
-        if (key.indexOf(k) !== -1) { hint = dict[k]; break; }
-      }
-      if (hint) {
-        var h = document.getElementById("jb-hint");
-        if (h) { h.textContent = hint; h.style.display = "block"; }
-      }
-    } catch (e) {}
-  };
-  // --- fim jb log bridge ---
-
   function state(t, c) {
     stateEl.textContent = t;
     stateEl.className = c || "";
@@ -3089,7 +3038,7 @@ const html = c
       }).join(" ") : kpatchName ? "NOT LOADED (" + kpatchName + ") -- stage 9 will not run" : "no firmware key, so no blob name -- stage 9 will not run");
       let payload = null;
       try {
-        const prsp = await fetch(window.PAYLOAD_FILE || "pacote-completo.bin");
+        const prsp = await fetch("pacote-completo.bin");
         if (prsp.ok) payload = new Uint8Array(await prsp.arrayBuffer());
       } catch (e) {
         mark("PAYLOAD-FETCH-FAILED", e && e.message ? e.message : String(e));
@@ -3107,7 +3056,7 @@ const html = c
       if (!off) {
         var m = document.getElementById("progress");
         if (m) {
-          m.innerHTML = 'Firmware sem suporte: <span style="color: red;">' + (key || "desconhecido") + "</span>";
+          m.innerHTML = 'No offsets for this firmware: <span style="color: red;">' + (key || "Unknown") + "</span>";
         }
         mark("NO-OFFSETS", key || "unknown");
         return;
@@ -3401,8 +3350,8 @@ const html = c
           mark("ALREADY-ROOT", "getuid=" + uid0 + " setuid(0)=" + su0);
           var m = document.getElementById("progress");
           if (m) {
-            m.innerHTML = (window.PAYLOAD_NAME || "Desbloqueio") + " ja esta ativo neste PS4.";
-            m.style.color = "#fbbf24";
+            m.innerHTML = "nexHEN is Already Loaded";
+            m.style.color = "orange";
           }
           return;
         }
@@ -5899,7 +5848,7 @@ const html = c
                       mark("PAYLOAD-SKIPPED", "reason=kpatch-incomplete");
                     }
                     if (!payload) {
-                      mark("PAYLOAD-NONE", (window.PAYLOAD_FILE || "payload.bin") + " nao foi carregado");
+                      mark("PAYLOAD-NONE", "payload.bin was not loaded");
                     }
                     if (payload && params.get("payload") === "0")
                       mark("PAYLOAD-SKIPPED", "reason=payload=0");
@@ -6289,8 +6238,8 @@ const html = c
           mark("EXPM1-RESTORED", "m_function=" + back + (sameI64(back, origNative) ? " ok" : " MISMATCH") + "  expm1(1)=" + v + (Math.abs(v - 1.718281828459045) < 1e-12 ? " ok" : " WRONG"));
           var m = document.getElementById("progress");
           if (m) {
-            m.innerHTML = (window.PAYLOAD_NAME || "Desbloqueio") + " ja esta ativo neste PS4.";
-            m.style.color = "#fbbf24";
+            m.innerHTML = "nexHEN is Already Loaded";
+            m.style.color = "orange";
           }
           
         }

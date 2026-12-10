@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Inovare Desbloqueio - build 1796944028
+# Inovare Desbloqueio - build 1796946880 - RESET
 
 CACHE:
 index.html
@@ -8,7 +8,6 @@ style.css
 worker.js
 rpc_worker.js
 pacote-completo.bin
-pacote-leve.bin
 
 NETWORK:
 *
