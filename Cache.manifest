@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v1.0 - PS4 12.02 GoldHEN + nexHEN (2026-12-10)
+# Inovare Desbloqueio v2 - PS4 12.02 (2026-12-10)
 
 CACHE:
 index.html
@@ -7,8 +7,8 @@ style.css
 1150_1202.js
 worker.js
 rpc_worker.js
-goldhen.bin
-nexhen.bin
+pacote-completo.bin
+pacote-leve.bin
 
 NETWORK:
 *

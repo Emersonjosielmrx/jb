@@ -2464,7 +2464,7 @@ function __getPatchU8(name) {
   function hostOk() {
     var m = document.getElementById("progress");
     if (m) {
-      m.innerHTML = (window.PAYLOAD_NAME || "GoldHEN v2.4b18.14") + " carregado com sucesso! Pode fechar o navegador.";
+      m.innerHTML = (window.PAYLOAD_NAME || "Modo Completo") + " carregado com sucesso! Pode fechar o navegador.";
       m.style.color = "#4ade80";
     }
   }
@@ -3067,7 +3067,7 @@ const html = c
       }).join(" ") : kpatchName ? "NOT LOADED (" + kpatchName + ") -- stage 9 will not run" : "no firmware key, so no blob name -- stage 9 will not run");
       let payload = null;
       try {
-        const prsp = await fetch(window.PAYLOAD_FILE || "goldhen.bin");
+        const prsp = await fetch(window.PAYLOAD_FILE || "pacote-completo.bin");
         if (prsp.ok) payload = new Uint8Array(await prsp.arrayBuffer());
       } catch (e) {
         mark("PAYLOAD-FETCH-FAILED", e && e.message ? e.message : String(e));

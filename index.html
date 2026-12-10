@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>PS4 12.02 - GoldHEN &amp; nexHEN</title>
+<title>Inovare Desbloqueio &mdash; PS4 12.02</title>
 <link rel="stylesheet" href="style.css">
 <script>
 if (window.applicationCache && window.applicationCache.status === 0 && /PlayStation 4/i.test(navigator.userAgent)) {
@@ -12,22 +12,22 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
 </head>
 <body>
 <div class="wrap">
-  <h1>PS4 12.02 &mdash; Desbloqueio Offline</h1>
-  <p class="sub">Dois botoes grandes, execucao imediata. Se der erro, use o painel de log abaixo.</p>
+  <h1>Inovare Desbloqueio</h1>
+  <p class="sub">Solucao exclusiva para PS4 firmware 12.02 e 12.00 &mdash; sem contagem, sem propaganda, funciona offline.</p>
 
-  <div id="progress" class="status-box">Pronto. Clique em GoldHEN ou nexHEN para iniciar.</div>
+  <div id="progress" class="status-box">Pronto. Clique no modo que deseja ativar.</div>
   <div id="jb-hint" class="hint-box"></div>
 
   <div class="buttons">
-    <button id="btn-gold" class="btn btn-gold" onclick="iniciar('goldhen.bin', 'GoldHEN v2.4b18.14')">
+    <button id="btn-gold" class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')">
       <span class="btn-badge">RECOMENDADO</span>
-      <span class="btn-title">Ativar GoldHEN</span>
-      <span class="btn-desc">Desbloqueio completo: instala jogos (PKG), menu Debug, FTP, modo repouso e cheats.</span>
+      <span class="btn-title">Modo Completo</span>
+      <span class="btn-desc">Desbloqueio completo com instalacao de jogos (PKG), menu Debug, FTP, modo repouso e cheats.</span>
     </button>
-    <button id="btn-nex" class="btn btn-nex" onclick="iniciar('nexhen.bin', 'nexHEN v1.0.0')">
+    <button id="btn-nex" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')">
       <span class="btn-badge">ALTERNATIVA LEVE</span>
-      <span class="btn-title">Ativar nexHEN</span>
-      <span class="btn-desc">Alternativa leve para rodar jogos e homebrews caso o GoldHEN trave.</span>
+      <span class="btn-title">Modo Leve</span>
+      <span class="btn-desc">Alternativa mais enxuta, uso caso o Modo Completo trave no seu PS4.</span>
     </button>
   </div>
 
@@ -41,46 +41,47 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
   <pre id="jb-log" class="log-panel" style="display:none;"></pre>
 
   <div id="jb-pkg" class="guide" style="display:none;">
-    <h2>Instalar jogos pelo PC (depois do GoldHEN ativo)</h2>
-    <p>O proprio navegador do PS4 nao instala jogos (limite do PS4). Mas depois que o GoldHEN esta ativo,
+    <h2>Instalar jogos pelo PC (depois do Modo Completo ativo)</h2>
+    <p>O proprio navegador do PS4 nao instala jogos (limite do PS4). Mas depois que o Modo Completo esta ativo,
     voce manda o <strong>.pkg</strong> do PC direto pela rede, sem pendrive:</p>
     <ol>
       <li>PS4 e PC precisam estar na <strong>mesma rede</strong> (mesmo Wi-Fi ou cabo).</li>
-      <li>No PC, instale o <strong>PS4 Remote PKG Sender</strong>: <a href="https://github.com/hippie68/ps4-pkg-sender" target="_blank" rel="noopener">github.com/hippie68/ps4-pkg-sender</a> (programa pronto, so clicar no .exe no Windows).</li>
+      <li>No PC, instale o <strong>Inovare PKG Sender</strong> (programa pronto baseado no ps4-pkg-sender): <a href="https://github.com/hippie68/ps4-pkg-sender" target="_blank" rel="noopener">pagina de download</a>.</li>
       <li>Descubra o <strong>IP do PS4</strong> em: Configuracoes &rarr; Rede &rarr; Status da conexao.</li>
       <li>No PC, abra o programa, coloque o IP do PS4 e arraste os arquivos <strong>.pkg</strong> para a janela.</li>
       <li>No PS4, a instalacao aparece em <strong>Notificacoes &rarr; Downloads</strong>. Nao precisa fazer mais nada.</li>
     </ol>
-    <p><em>Dica:</em> a porta que o PS4 usa e a <code>12800</code> (ja aberta pelo GoldHEN). Se o envio travar, reinicie o PS4, ative o GoldHEN de novo e repita.</p>
+    <p><em>Dica:</em> a porta usada e a <code>12800</code> (ja aberta pelo Modo Completo). Se o envio travar, reinicie o PS4, ative o Modo Completo de novo e repita.</p>
   </div>
 
   <div class="guide">
-    <h2>Guia rapido (PS4 12.02):</h2>
+    <h2>Guia rapido:</h2>
     <ul>
-      <li><strong>Qual escolher?</strong> Use <strong>GoldHEN</strong> no dia a dia. <strong>nexHEN</strong> so se o GoldHEN travar.</li>
+      <li><strong>Qual escolher?</strong> Use o <strong>Modo Completo</strong> no dia a dia. So use o <strong>Modo Leve</strong> se o Completo travar.</li>
       <li><strong>Deu certo?</strong> Aparece notificacao no canto superior esquerdo + mensagem verde acima. Pode fechar o navegador.</li>
       <li><strong>Deu erro?</strong> Veja o painel de log, clique em "Tentar de novo" ou baixe o log para analisar no PC.</li>
       <li><strong>Erro de memoria:</strong> normal, 1-2 tentativas resolvem. Clique em "Tentar de novo".</li>
       <li><strong>Modo offline:</strong> depois da primeira vez (cache 100%), funciona sem internet.</li>
     </ul>
   </div>
+
+  <p class="sub" style="margin-top:28px;font-size:14px;color:#64748b;">Inovare Desbloqueio &copy; 2026 &mdash; uso pessoal e educacional.</p>
 </div>
 
 <script>
-// Dicionario PT-BR de tags do exploit -> motivo provavel
 window.JB_DICT = {
-  "CORE-GIVE-UP": "O exploit desistiu depois de muitas tentativas. Reinicie o PS4 (segure o botao Power por 7 segundos ate desligar) e tente de novo. Se persistir, feche todos os jogos e apps antes.",
-  "AUTO-RETRY": "Tentativa normal, aguarde. Se ficar preso aqui por muito tempo, reinicie o PS4.",
+  "CORE-GIVE-UP": "O processo desistiu depois de muitas tentativas. Reinicie o PS4 (segure Power por 7 segundos) e tente de novo. Se persistir, feche todos os jogos e apps antes.",
+  "AUTO-RETRY": "Tentativa normal em andamento. Se ficar preso aqui por muito tempo, reinicie o PS4.",
   "FAIL": "Uma etapa falhou. Normalmente resolve clicando em Tentar de novo. Se nao, reinicie o PS4.",
   "ERROR": "Erro inesperado. Se repetir, baixe o log e reinicie o PS4.",
-  "THREW": "Erro de JavaScript durante o exploit. Limpe os dados do navegador do PS4 (Configuracoes > Sistema > Armazenamento web) e tente de novo online uma vez.",
+  "THREW": "Erro interno durante o processo. Limpe os dados do navegador do PS4 (Configuracoes > Sistema > Armazenamento web) e tente de novo online uma vez.",
   "MISMATCH": "Algo nao bateu com o esperado para seu firmware. Confirme que seu PS4 esta em 12.02 ou 12.00.",
-  "WRONG": "Valor errado durante o exploit. Reinicie o PS4 e tente de novo.",
+  "WRONG": "Valor errado durante o processo. Reinicie o PS4 e tente de novo.",
   "MISSING": "Arquivo nao encontrado. Limpe o cache do navegador do PS4 e abra o site online uma vez para recarregar.",
   "TIMEOUT": "Demorou demais. Rede instavel ou PS4 travado. Reinicie o PS4.",
   "NOT-FOUND": "Algo esperado nao foi achado. Reinicie o PS4 e tente de novo.",
-  "NO-OFFSETS": "Seu firmware nao tem suporte neste exploit. So funciona em PS4 12.02 ou 12.00.",
-  "PAYLOAD-NONE": "O arquivo do GoldHEN/nexHEN nao foi carregado. Limpe o cache e abra o site online uma vez.",
+  "NO-OFFSETS": "Seu firmware nao tem suporte. So funciona em PS4 12.02 ou 12.00.",
+  "PAYLOAD-NONE": "O arquivo do modo escolhido nao foi carregado. Limpe o cache e abra o site online uma vez.",
   "ALREADY-ROOT": "Ja esta desbloqueado neste boot. Nao precisa rodar de novo."
 };
 
@@ -112,7 +113,7 @@ var fwVersion = isPS4 ? match[1] : "";
 if (!isPS4) {
   window.log("Pagina pronta para PS4 12.02 (voce esta vendo pelo PC/celular).", "#fbbf24");
 } else if (fwVersion !== "12.02" && fwVersion !== "12.00") {
-  window.log("Atencao: esta pagina e exclusiva para PS4 12.02 ou 12.00 (detectado: " + fwVersion + ").", "#f87171");
+  window.log("Atencao: Inovare Desbloqueio funciona apenas em PS4 12.02 ou 12.00 (detectado: " + fwVersion + ").", "#f87171");
   document.getElementById("btn-gold").disabled = true;
   document.getElementById("btn-nex").disabled = true;
 }
@@ -129,7 +130,7 @@ function iniciar(arquivo, nome) {
   window.PAYLOAD_FILE = arquivo;
   window.PAYLOAD_NAME = nome;
   window.log("Iniciando " + nome + " no PS4 " + fwVersion + "... Aguarde.", "#facc15");
-  if (window.jb_pushLog) window.jb_pushLog("JB-START", nome + " fw=" + fwVersion);
+  if (window.jb_pushLog) window.jb_pushLog("INOVARE-START", nome + " fw=" + fwVersion);
 
   var s = document.createElement("script");
   s.src = "1150_1202.js";
@@ -137,8 +138,8 @@ function iniciar(arquivo, nome) {
     rodando = false;
     document.getElementById("btn-gold").disabled = false;
     document.getElementById("btn-nex").disabled = false;
-    window.log("Arquivo do exploit nao encontrado. Limpe o cache do navegador do PS4 e abra online uma vez.", "#f87171");
-    if (window.jb_pushLog) window.jb_pushLog("SCRIPT-NOT-FOUND", "1150_1202.js");
+    window.log("Arquivo interno nao encontrado. Limpe o cache do navegador do PS4 e abra online uma vez.", "#f87171");
+    if (window.jb_pushLog) window.jb_pushLog("SCRIPT-NOT-FOUND", "modulo principal");
   };
   document.head.appendChild(s);
 }
@@ -158,11 +159,11 @@ function togglePKG() {
 
 function baixarLog() {
   var header = [
-    "=== Log do desbloqueio PS4 12.02 ===",
+    "=== Log Inovare Desbloqueio PS4 12.02 ===",
     "Data: " + new Date().toISOString(),
     "User-Agent: " + navigator.userAgent,
     "Firmware detectado: " + (fwVersion || "N/A"),
-    "Payload: " + (window.PAYLOAD_NAME || "N/A") + " (" + (window.PAYLOAD_FILE || "N/A") + ")",
+    "Modo escolhido: " + (window.PAYLOAD_NAME || "N/A") + " (" + (window.PAYLOAD_FILE || "N/A") + ")",
     "Mensagem atual na tela: " + outputConsole.textContent.trim(),
     "=== Eventos (" + (window.JB_LOG ? window.JB_LOG.length : 0) + ") ==="
   ].join("\n");
@@ -172,12 +173,11 @@ function baixarLog() {
     var blob = new Blob([txt], {type: "text/plain;charset=utf-8"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "log-ps4-12.02-" + Date.now() + ".txt";
+    a.download = "log-inovare-" + Date.now() + ".txt";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1000);
   } catch (e) {
-    // PS4 pode nao suportar download: mostra o log na tela para o usuario fotografar
     logEl.style.display = "block";
     logEl.textContent = txt;
     window.log("Navegador do PS4 nao baixa arquivos. O log esta visivel abaixo (fotografe e envie).", "#fbbf24");
