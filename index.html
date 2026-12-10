@@ -11,84 +11,168 @@ if (window.applicationCache && window.applicationCache.status === 0 && /PlayStat
 </script>
 </head>
 <body>
-<div class="wrap">
-  <h1>Inovare Desbloqueio</h1>
-  <p class="sub">Solucao exclusiva para PS4 firmware 12.02 e 12.00 &mdash; sem contagem, sem propaganda, funciona offline.</p>
 
-  <div id="progress" class="status-box">Pronto. Clique no modo que deseja ativar.</div>
+<!-- TELA PRINCIPAL -->
+<div id="tela-main" class="wrap tela">
+  <h1>Inovare Desbloqueio</h1>
+  <p class="sub">Para PS4 firmware 12.02 e 12.00 &mdash; sem contagem, sem propaganda, funciona offline.</p>
+
+  <div id="progress" class="status-box">Pronto. Selecione um modo e aperte X.</div>
   <div id="jb-hint" class="hint-box"></div>
 
   <div class="buttons">
     <button id="btn-gold" tabindex="0" autofocus class="btn btn-gold" onclick="iniciar('pacote-completo.bin', 'Modo Completo')">
       <span class="btn-badge">RECOMENDADO</span>
       <span class="btn-title">Modo Completo</span>
-      <span class="btn-desc">Desbloqueio completo com instalacao de jogos (PKG), menu Debug, FTP, modo repouso e cheats.</span>
+      <span class="btn-desc">Desbloqueio total: instala jogos (PKG), menu Debug, FTP, cheats.</span>
     </button>
     <button id="btn-nex" tabindex="0" class="btn btn-nex" onclick="iniciar('pacote-leve.bin', 'Modo Leve')">
-      <span class="btn-badge">ALTERNATIVA LEVE</span>
+      <span class="btn-badge">ALTERNATIVA</span>
       <span class="btn-title">Modo Leve</span>
-      <span class="btn-desc">Alternativa mais enxuta, uso caso o Modo Completo trave no seu PS4.</span>
+      <span class="btn-desc">Versao mais enxuta, se o Modo Completo travar.</span>
     </button>
   </div>
 
-  <div class="actions">
-    <button class="btn-small" onclick="tentarDeNovo()">Tentar de novo</button>
-    <button class="btn-small" onclick="baixarLog()">Baixar log (.txt)</button>
-    <button class="btn-small" onclick="toggleLog()">Mostrar/esconder log</button>
-    <button class="btn-small" onclick="togglePKG()">Instalar jogos pelo PC</button>
+  <h2 class="menu-title">Menu</h2>
+  <div class="menu-grid">
+    <button tabindex="0" class="menu-btn" onclick="irPara('tela-erros')">
+      <span class="menu-ico">&#128270;</span>
+      <span class="menu-lbl">Ver erros</span>
+      <span class="menu-hint">Para fotografar e mandar pra IA analisar</span>
+    </button>
+    <button tabindex="0" class="menu-btn" onclick="tentarDeNovo()">
+      <span class="menu-ico">&#8635;</span>
+      <span class="menu-lbl">Tentar de novo</span>
+      <span class="menu-hint">Recarrega a pagina</span>
+    </button>
+    <button tabindex="0" class="menu-btn" onclick="irPara('tela-pkg')">
+      <span class="menu-ico">&#128230;</span>
+      <span class="menu-lbl">Instalar jogos pelo PC</span>
+      <span class="menu-hint">Enviar .pkg do computador</span>
+    </button>
+    <button tabindex="0" class="menu-btn" onclick="irPara('tela-update')">
+      <span class="menu-ico">&#128260;</span>
+      <span class="menu-lbl">Atualizar para 12.02</span>
+      <span class="menu-hint">Se o PS4 esta em outra versao</span>
+    </button>
+    <button tabindex="0" class="menu-btn" onclick="irPara('tela-ajuda')">
+      <span class="menu-ico">&#10067;</span>
+      <span class="menu-lbl">Ajuda</span>
+      <span class="menu-hint">Como usar, dicas e offline</span>
+    </button>
   </div>
 
-  <pre id="jb-log" class="log-panel" style="display:none;"></pre>
+  <p class="rodape">Inovare Desbloqueio &copy; 2026</p>
+</div>
 
-  <div id="jb-pkg" class="guide" style="display:none;">
-    <h2>Instalar jogos pelo PC (depois do Modo Completo ativo)</h2>
-    <p>O proprio navegador do PS4 nao instala jogos (limite do PS4). Mas depois que o Modo Completo esta ativo,
-    voce manda o <strong>.pkg</strong> do PC direto pela rede, sem pendrive:</p>
-    <ol>
-      <li>PS4 e PC precisam estar na <strong>mesma rede</strong> (mesmo Wi-Fi ou cabo).</li>
-      <li>No PC, instale o <strong>Inovare PKG Sender</strong> (programa pronto baseado no ps4-pkg-sender): <a href="https://github.com/hippie68/ps4-pkg-sender" target="_blank" rel="noopener">pagina de download</a>.</li>
-      <li>Descubra o <strong>IP do PS4</strong> em: Configuracoes &rarr; Rede &rarr; Status da conexao.</li>
-      <li>No PC, abra o programa, coloque o IP do PS4 e arraste os arquivos <strong>.pkg</strong> para a janela.</li>
-      <li>No PS4, a instalacao aparece em <strong>Notificacoes &rarr; Downloads</strong>. Nao precisa fazer mais nada.</li>
-    </ol>
-    <p><em>Dica:</em> a porta usada e a <code>12800</code> (ja aberta pelo Modo Completo). Se o envio travar, reinicie o PS4, ative o Modo Completo de novo e repita.</p>
+<!-- TELA: VER ERROS (log em tela cheia pra fotografar) -->
+<div id="tela-erros" class="wrap tela" style="display:none;">
+  <h1>Erros para fotografar</h1>
+  <p class="sub">Tire uma foto desta tela e mande pra IA no PC analisar. Mostre o maximo possivel.</p>
+  <div class="actions-top">
+    <button tabindex="0" autofocus class="btn-small" onclick="voltarMain()">&#9664; Voltar</button>
   </div>
-
+  <pre id="jb-log" class="log-panel-big"></pre>
   <div class="guide">
-    <h2>Guia rapido:</h2>
+    <p><strong>Nao tem log?</strong> Significa que nenhum erro foi registrado. Volte, aperte X no Modo Completo e, se der erro, volte aqui.</p>
+    <p><strong>Como mandar:</strong> tire foto com o celular, abra o WhatsApp do PC (ou qualquer chat com IA) e cole a foto pedindo "o que esse erro significa?".</p>
+  </div>
+</div>
+
+<!-- TELA: INSTALAR JOGOS PELO PC -->
+<div id="tela-pkg" class="wrap tela" style="display:none;">
+  <h1>Instalar jogos pelo PC</h1>
+  <p class="sub">Depois que o Modo Completo esta ativo, da pra mandar .pkg do PC direto, sem pendrive.</p>
+  <div class="actions-top">
+    <button tabindex="0" autofocus class="btn-small" onclick="voltarMain()">&#9664; Voltar</button>
+  </div>
+  <div class="guide">
+    <ol>
+      <li><strong>Ative o Modo Completo primeiro</strong> (botao principal da tela inicial).</li>
+      <li>Conecte <strong>PS4 e PC na mesma rede</strong> (mesmo Wi-Fi ou cabo).</li>
+      <li>No PC, baixe o <strong>PS4 PKG Sender</strong> da pagina oficial: <a href="https://github.com/hippie68/ps4-pkg-sender" target="_blank" rel="noopener">github.com/hippie68/ps4-pkg-sender</a>.</li>
+      <li>No PS4, veja o IP em: <strong>Configuracoes &rarr; Rede &rarr; Status da conexao</strong> (anote o numero, exemplo: 192.168.0.12).</li>
+      <li>No PC, abra o programa, coloque o IP do PS4 e <strong>arraste os arquivos .pkg</strong> para a janela.</li>
+      <li>No PS4, a instalacao aparece em <strong>Notificacoes &rarr; Downloads</strong>. So esperar.</li>
+    </ol>
+    <p><em>Porta usada:</em> 12800 (ja aberta pelo Modo Completo). Se travar, reinicie o PS4, ative o Modo Completo de novo e repita.</p>
+  </div>
+</div>
+
+<!-- TELA: ATUALIZAR PARA 12.02 -->
+<div id="tela-update" class="wrap tela" style="display:none;">
+  <h1>Atualizar PS4 para 12.02</h1>
+  <p class="sub" id="update-status">Verificando versao do seu PS4...</p>
+  <div class="actions-top">
+    <button tabindex="0" autofocus class="btn-small" onclick="voltarMain()">&#9664; Voltar</button>
+  </div>
+
+  <div id="update-content" class="guide">
+    <p><strong>Importante:</strong> o PS4 nao deixa atualizar pela internet para uma versao antiga (so para a mais nova, que nao tem desbloqueio). Por isso vai pelo <strong>pendrive</strong>.</p>
+
+    <h2>Passo a passo (pelo pendrive)</h2>
+    <ol>
+      <li><strong>No PC, formate um pendrive em FAT32</strong> (pendrive novo ou vazio, minimo 2 GB).</li>
+      <li>Crie as pastas: <code>PS4\UPDATE\</code> (exatamente assim, em maiusculo).</li>
+      <li>Baixe no PC o arquivo <strong>PS4UPDATE.PUP versao 12.02</strong> (link direto da Sony no botao abaixo).</li>
+      <li>Coloque o arquivo baixado dentro de <code>PS4\UPDATE\PS4UPDATE.PUP</code> no pendrive.</li>
+      <li><strong>Desligue o PS4 totalmente</strong> (segure Power ate ouvir dois beeps longos).</li>
+      <li><strong>Desconecte o cabo de internet</strong> e desligue o Wi-Fi (senao ele tenta pegar a versao nova).</li>
+      <li>Espete o pendrive na frente do PS4 e aperte Power por 7 segundos (<strong>Modo Seguro</strong>).</li>
+      <li>Conecte o controle com cabo USB e aperte PS.</li>
+      <li>Escolha a opcao <strong>3: Atualizar o Software do Sistema</strong> &rarr; <strong>Atualizar via dispositivo USB</strong>.</li>
+      <li>Confirme e espere. Nao desligue durante a atualizacao.</li>
+      <li>Depois, volte aqui e aperte X no Modo Completo.</li>
+    </ol>
+
+    <p style="margin-top:20px;"><strong>Link para baixar o PS4UPDATE.PUP 12.02 (oficial Sony):</strong></p>
+    <p id="pup-link" class="pup-link">
+      <a href="#" id="pup-a" target="_blank" rel="noopener">Link sera carregado aqui</a>
+    </p>
+    <p><em>Dica:</em> baixe o arquivo pelo navegador do PC, nao pelo do PS4.</p>
+  </div>
+</div>
+
+<!-- TELA: AJUDA -->
+<div id="tela-ajuda" class="wrap tela" style="display:none;">
+  <h1>Ajuda</h1>
+  <p class="sub">Como usar e o que fazer se algo der errado.</p>
+  <div class="actions-top">
+    <button tabindex="0" autofocus class="btn-small" onclick="voltarMain()">&#9664; Voltar</button>
+  </div>
+  <div class="guide">
     <ul>
-      <li><strong>Qual escolher?</strong> Use o <strong>Modo Completo</strong> no dia a dia. So use o <strong>Modo Leve</strong> se o Completo travar.</li>
-      <li><strong>Deu certo?</strong> Aparece notificacao no canto superior esquerdo + mensagem verde acima. Pode fechar o navegador.</li>
-      <li><strong>Deu erro?</strong> Veja o painel de log, clique em "Tentar de novo" ou baixe o log para analisar no PC.</li>
-      <li><strong>Erro de memoria:</strong> normal, 1-2 tentativas resolvem. Clique em "Tentar de novo".</li>
-      <li><strong>Modo offline:</strong> depois da primeira vez (cache 100%), funciona sem internet.</li>
+      <li><strong>Qual modo?</strong> Use <strong>Modo Completo</strong> no dia a dia. So troque para <strong>Modo Leve</strong> se o Completo travar.</li>
+      <li><strong>Como saber se deu certo?</strong> Aparece notificacao no canto superior esquerdo + mensagem verde na tela. Pode fechar o navegador.</li>
+      <li><strong>Deu erro?</strong> Va em "Ver erros", tire foto da tela e mande pra IA analisar.</li>
+      <li><strong>Erro de memoria:</strong> normal, 1-2 tentativas resolvem. Use "Tentar de novo".</li>
+      <li><strong>Firmware errado:</strong> se seu PS4 nao esta em 12.02 nem 12.00, va em "Atualizar para 12.02".</li>
+      <li><strong>Modo offline:</strong> na primeira vez online, a pagina salva tudo. Depois voce pode desconectar a internet e continuar usando.</li>
+      <li><strong>Precisa abrir online de novo?</strong> So se tiver algum erro de "arquivo nao encontrado" ou se o cache der problema. Vai em Configuracoes &rarr; Sistema &rarr; Armazenamento web &rarr; Excluir dados, e abra o site online uma vez.</li>
     </ul>
   </div>
-
-  <p class="sub" style="margin-top:28px;font-size:14px;color:#64748b;">Inovare Desbloqueio &copy; 2026 &mdash; uso pessoal e educacional.</p>
 </div>
 
 <script>
 window.JB_DICT = {
-  "CORE-GIVE-UP": "O processo desistiu depois de muitas tentativas. Reinicie o PS4 (segure Power por 7 segundos) e tente de novo. Se persistir, feche todos os jogos e apps antes.",
-  "AUTO-RETRY": "Tentativa normal em andamento. Se ficar preso aqui por muito tempo, reinicie o PS4.",
-  "FAIL": "Uma etapa falhou. Normalmente resolve clicando em Tentar de novo. Se nao, reinicie o PS4.",
-  "ERROR": "Erro inesperado. Se repetir, baixe o log e reinicie o PS4.",
-  "THREW": "Erro interno durante o processo. Limpe os dados do navegador do PS4 (Configuracoes > Sistema > Armazenamento web) e tente de novo online uma vez.",
-  "MISMATCH": "Algo nao bateu com o esperado para seu firmware. Confirme que seu PS4 esta em 12.02 ou 12.00.",
-  "WRONG": "Valor errado durante o processo. Reinicie o PS4 e tente de novo.",
-  "MISSING": "Arquivo nao encontrado. Limpe o cache do navegador do PS4 e abra o site online uma vez para recarregar.",
+  "CORE-GIVE-UP": "O processo desistiu depois de muitas tentativas. Reinicie o PS4 (segure Power por 7s) e tente de novo. Se persistir, feche todos os jogos e apps antes.",
+  "AUTO-RETRY": "Tentativa normal. Se ficar preso aqui, reinicie o PS4.",
+  "FAIL": "Uma etapa falhou. Clique em Tentar de novo. Se nao, reinicie o PS4.",
+  "ERROR": "Erro inesperado. Se repetir, va em Ver erros e fotografe a tela.",
+  "THREW": "Erro interno. Limpe Armazenamento web nas Configuracoes do PS4 e tente de novo online uma vez.",
+  "MISMATCH": "Nao bateu com o esperado. Confirme que seu PS4 esta em 12.02 ou 12.00.",
+  "WRONG": "Valor errado. Reinicie o PS4 e tente de novo.",
+  "MISSING": "Arquivo nao encontrado. Limpe o cache e abra o site online uma vez.",
   "TIMEOUT": "Demorou demais. Rede instavel ou PS4 travado. Reinicie o PS4.",
-  "NOT-FOUND": "Algo esperado nao foi achado. Reinicie o PS4 e tente de novo.",
-  "NO-OFFSETS": "Seu firmware nao tem suporte. So funciona em PS4 12.02 ou 12.00.",
-  "PAYLOAD-NONE": "O arquivo do modo escolhido nao foi carregado. Limpe o cache e abra o site online uma vez.",
+  "NOT-FOUND": "Algo nao foi achado. Reinicie o PS4 e tente de novo.",
+  "NO-OFFSETS": "Firmware sem suporte. So funciona em PS4 12.02 ou 12.00.",
+  "PAYLOAD-NONE": "O arquivo do modo nao foi carregado. Limpe o cache e abra online uma vez.",
   "ALREADY-ROOT": "Ja esta desbloqueado neste boot. Nao precisa rodar de novo."
 };
 
 var outputConsole = document.getElementById("progress");
 var hintEl = document.getElementById("jb-hint");
 var logEl = document.getElementById("jb-log");
-var pkgEl = document.getElementById("jb-pkg");
 var rodando = false;
 
 window.log = function (msg, color) {
@@ -99,8 +183,7 @@ window.logger = window.log;
 
 window.addEventListener("error", function (event) {
   var reason = event.error;
-  var msg = "Erro inesperado: " + (reason ? reason : "sem detalhes");
-  window.log(msg, "#f87171");
+  window.log("Erro inesperado: " + (reason ? reason : "sem detalhes"), "#f87171");
   if (window.jb_pushLog) window.jb_pushLog("WINDOW-ERROR", String(reason));
   return true;
 });
@@ -113,7 +196,7 @@ var fwVersion = isPS4 ? match[1] : "";
 if (!isPS4) {
   window.log("Pagina pronta para PS4 12.02 (voce esta vendo pelo PC/celular).", "#fbbf24");
 } else if (fwVersion !== "12.02" && fwVersion !== "12.00") {
-  window.log("Atencao: Inovare Desbloqueio funciona apenas em PS4 12.02 ou 12.00 (detectado: " + fwVersion + ").", "#f87171");
+  window.log("Atencao: so funciona em PS4 12.02 ou 12.00 (detectado: " + fwVersion + "). Va em Atualizar.", "#f87171");
   document.getElementById("btn-gold").disabled = true;
   document.getElementById("btn-nex").disabled = true;
 }
@@ -121,7 +204,7 @@ if (!isPS4) {
 function iniciar(arquivo, nome) {
   if (rodando) return;
   if (!isPS4) {
-    window.log("Abra esta pagina no navegador do PS4 12.02 para executar o " + nome + ".", "#fbbf24");
+    window.log("Abra no navegador do PS4 12.02 para executar o " + nome + ".", "#fbbf24");
     return;
   }
   rodando = true;
@@ -131,14 +214,13 @@ function iniciar(arquivo, nome) {
   window.PAYLOAD_NAME = nome;
   window.log("Iniciando " + nome + " no PS4 " + fwVersion + "... Aguarde.", "#facc15");
   if (window.jb_pushLog) window.jb_pushLog("INOVARE-START", nome + " fw=" + fwVersion);
-
   var s = document.createElement("script");
   s.src = "1150_1202.js";
   s.onerror = function () {
     rodando = false;
     document.getElementById("btn-gold").disabled = false;
     document.getElementById("btn-nex").disabled = false;
-    window.log("Arquivo interno nao encontrado. Limpe o cache do navegador do PS4 e abra online uma vez.", "#f87171");
+    window.log("Arquivo interno nao encontrado. Limpe o cache e abra online uma vez.", "#f87171");
     if (window.jb_pushLog) window.jb_pushLog("SCRIPT-NOT-FOUND", "modulo principal");
   };
   document.head.appendChild(s);
@@ -149,87 +231,104 @@ function tentarDeNovo() {
   location.reload();
 }
 
-function toggleLog() {
-  logEl.style.display = (logEl.style.display === "none" || !logEl.style.display) ? "block" : "none";
+// Navegacao entre telas (menu)
+var telas = ["tela-main","tela-erros","tela-pkg","tela-update","tela-ajuda"];
+function irPara(id) {
+  for (var i = 0; i < telas.length; i++) {
+    var el = document.getElementById(telas[i]);
+    if (el) el.style.display = (telas[i] === id) ? "block" : "none";
+  }
+  // foco no 1o botao da tela
+  setTimeout(function () {
+    var alvo = document.querySelector("#" + id + " [autofocus], #" + id + " button");
+    if (alvo) try { alvo.focus(); } catch (e) {}
+  }, 50);
+  if (id === "tela-erros") montarLogView();
+  if (id === "tela-update") montarUpdateView();
+  window.scrollTo(0,0);
 }
+function voltarMain() { irPara("tela-main"); }
 
-function togglePKG() {
-  pkgEl.style.display = (pkgEl.style.display === "none" || !pkgEl.style.display) ? "block" : "none";
-}
-
-function baixarLog() {
+function montarLogView() {
   var header = [
-    "=== Log Inovare Desbloqueio PS4 12.02 ===",
+    "=== Inovare Desbloqueio - Erros do PS4 ===",
     "Data: " + new Date().toISOString(),
-    "User-Agent: " + navigator.userAgent,
-    "Firmware detectado: " + (fwVersion || "N/A"),
-    "Modo escolhido: " + (window.PAYLOAD_NAME || "N/A") + " (" + (window.PAYLOAD_FILE || "N/A") + ")",
-    "Mensagem atual na tela: " + outputConsole.textContent.trim(),
+    "PS4: " + navigator.userAgent,
+    "Firmware: " + (fwVersion || "nao detectado"),
+    "Modo escolhido: " + (window.PAYLOAD_NAME || "nenhum"),
+    "Mensagem na tela: " + outputConsole.textContent.trim(),
+    "",
     "=== Eventos (" + (window.JB_LOG ? window.JB_LOG.length : 0) + ") ==="
   ].join("\n");
-  var body = window.JB_LOG ? window.JB_LOG.join("\n") : "(nenhum evento registrado)";
-  var txt = header + "\n" + body + "\n";
-  try {
-    var blob = new Blob([txt], {type: "text/plain;charset=utf-8"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "log-inovare-" + Date.now() + ".txt";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1000);
-  } catch (e) {
-    logEl.style.display = "block";
-    logEl.textContent = txt;
-    window.log("Navegador do PS4 nao baixa arquivos. O log esta visivel abaixo (fotografe e envie).", "#fbbf24");
+  var body = (window.JB_LOG && window.JB_LOG.length) ? window.JB_LOG.join("\n") : "(nenhum erro registrado ainda)";
+  logEl.textContent = header + "\n" + body;
+}
+
+function montarUpdateView() {
+  var st = document.getElementById("update-status");
+  var pup = document.getElementById("pup-a");
+  // URL oficial Sony PS4UPDATE 12.02 (recoverable/full ~1.2GB)
+  var url = "http://fjord.dl.playstation.net/ps4/image/2024_0507/rel_f1dde98df7612a6e56ddc84d3e35c7a4/PS4UPDATE.PUP";
+  pup.href = url;
+  pup.textContent = "Baixar PS4UPDATE.PUP 12.02 (Sony oficial)";
+  if (!isPS4) {
+    st.textContent = "Voce esta vendo pelo PC. Baixe o PUP abaixo no PC mesmo e siga o passo a passo.";
+    st.style.color = "#fbbf24";
+  } else if (fwVersion === "12.02" || fwVersion === "12.00") {
+    st.textContent = "Seu PS4 ja esta em " + fwVersion + " (compativel). Volte e aperte X no Modo Completo.";
+    st.style.color = "#4ade80";
+  } else {
+    var fwNum = parseFloat(fwVersion);
+    if (fwNum > 12.02) {
+      st.textContent = "Seu PS4 esta em " + fwVersion + " (mais novo que 12.02). O PS4 NAO deixa voltar para 12.02 por software. Nesse caso, so com equipamento especial.";
+      st.style.color = "#f87171";
+    } else {
+      st.textContent = "Seu PS4 esta em " + fwVersion + ". Siga o passo a passo abaixo para atualizar para 12.02.";
+      st.style.color = "#facc15";
+    }
   }
 }
 
 // --- atalhos do controle PS4 ---
-// No navegador do PS4: X = Enter, Quadrado = volta, tecla D-pad = setas
 document.addEventListener("DOMContentLoaded", function () {
   var btnGold = document.getElementById("btn-gold");
   var btnNex = document.getElementById("btn-nex");
-  // Foco automatico no 1o botao se estiver habilitado
-  if (btnGold && !btnGold.disabled) {
-    try { btnGold.focus(); } catch (e) {}
-  } else if (btnNex && !btnNex.disabled) {
-    try { btnNex.focus(); } catch (e) {}
-  }
-  // Enter/Espaco em qualquer botao
+  if (btnGold && !btnGold.disabled) { try { btnGold.focus(); } catch (e) {} }
+  else if (btnNex && !btnNex.disabled) { try { btnNex.focus(); } catch (e) {} }
   document.addEventListener("keydown", function (e) {
-    var k = e.key || "";
     var kc = e.keyCode || 0;
-    // Enter (13) ou Espaco (32) dispara click no foco atual
+    var k = e.key || "";
     if (kc === 13 || kc === 32 || k === "Enter" || k === " ") {
       var f = document.activeElement;
-      if (f && (f.id === "btn-gold" || f.id === "btn-nex") && !f.disabled) {
+      if (f && f.tagName === "BUTTON" && !f.disabled) {
         e.preventDefault();
         f.click();
       }
     }
+    // Esc / botao Circulo (27) volta pra main
+    if (kc === 27 || k === "Escape") {
+      var main = document.getElementById("tela-main");
+      if (main && main.style.display === "none") voltarMain();
+    }
   }, false);
 });
-// --- fim atalhos ---
 
-
-// --- dica se ninguem clicou ---
+// dica de navegacao
 setTimeout(function () {
-  if (window.JB_LOG && window.JB_LOG.indexOf) {
-    var started = false;
+  var started = false;
+  if (window.JB_LOG) {
     for (var i = 0; i < window.JB_LOG.length; i++) {
       if (window.JB_LOG[i].indexOf("INOVARE-START") !== -1) { started = true; break; }
     }
-    if (!started) {
-      var h = document.getElementById("jb-hint");
-      if (h && !h.textContent) {
-        h.textContent = "Dica no PS4: use o D-pad para navegar ate o botao (ele fica com borda branca) e aperte X para ativar.";
-        h.style.display = "block";
-      }
+  }
+  if (!started) {
+    var h = document.getElementById("jb-hint");
+    if (h && !h.textContent) {
+      h.textContent = "Dica: use o D-pad para navegar (o botao em foco fica com borda branca) e aperte X para ativar. Circulo volta para o menu.";
+      h.style.display = "block";
     }
   }
 }, 8000);
-// --- fim dica ---
-
 </script>
 </body>
 </html>
